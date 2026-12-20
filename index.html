@@ -71,6 +71,29 @@ article>div>small{text-align:right;font-size:12px}
 #sync{text-align:center;color:#435879;font-size:12px;margin:12px 0 0}
 #sync:empty{display:none}
 @media(max-width:550px){article{grid-template-columns:48px minmax(0,1fr) 46px;gap:4px;padding-inline:9px}article>span small{font-size:10px}article .side b{min-width:28px;height:27px;font-size:16px}article .side{gap:4px;min-height:30px}article>div{gap:3px}article{padding-block:10px}article .club{gap:5px}article>span{font-size:11px}}
+
+.partners{margin:14px auto 0;max-width:828px;display:flex;align-items:center;justify-content:center;gap:22px;padding:8px 12px;color:#102653}
+.partners small{font-size:10px;font-weight:700;letter-spacing:1.3px;text-transform:uppercase;color:#50617e}
+.partners ul{display:flex;align-items:center;list-style:none;padding:0;margin:0}
+.partners li{padding:0 22px;line-height:1.25;font-weight:800;font-size:18px;letter-spacing:-.4px}
+.partners li+li{border-left:1px solid #bfcee4}
+.partners li:first-child{font-style:italic}
+.partners li:last-child{letter-spacing:1px}
+#sync{margin-top:5px}
+#jump{display:flex;align-items:center;justify-content:center;gap:8px;padding:11px 18px;font-size:14px;background:#1548c9;color:white;border:0;border-radius:9px}
+#jump:hover{background:#0e379e}
+#jump:focus-visible,article:focus-visible{outline:3px solid #1675ef;outline-offset:-3px}
+#jump.islive:before{content:"";width:8px;height:8px;background:#ff655e;box-shadow:0 0 0 3px #ffffff30;border-radius:50%}
+article{scroll-margin:20px}
+@media(max-width:640px){
+.partners{gap:6px;flex-direction:column;margin-top:8px}
+.partners li{font-size:16px;padding:0 15px}
+aside{margin-top:14px}
+#jump{order:3;width:100%}
+aside select{max-width:60%;text-overflow:ellipsis}
+aside a{font-size:13px}
+aside+section{margin-top:14px}
+}
 </style>
 <header><div>
 <svg viewBox="0 0 440 280" fill="none" stroke="white" stroke-width="3" aria-hidden="true"><rect x="4" y="4" width="432" height="272"/><path d="M220 4V276M4 62H80V218H4M436 62H360V218H436M436 104H410V176H436M4 104H30V176H4"/><circle cx="220" cy="140" r="52"/><circle cx="220" cy="140" r="3" fill="white"/></svg>
@@ -79,6 +102,7 @@ article>div>small{text-align:right;font-size:12px}
 <span>Sa., 9. Januar 2027 &nbsp;·&nbsp; 11:00 Uhr</span><br><span>Halle Hohes Feld, Hameln</span>
 </div></header>
 <nav aria-label="Turnier"><button>Spielplan</button><button>Gruppen</button><button>Endrunde</button><button>Infos</button></nav>
+<div class="partners" role="region" aria-label="Turniersponsoren"><small>Unsere Sponsoren</small><ul><li>SportLife</li><li>Marktkauf</li><li>XOX</li></ul></div>
 <div id="sync"></div><main></main>
 <script>
 const teams=['Blumenthaler SV','SV Rödinghausen','JFV Hameln','Germania Halberstadt','SV Eidelstedt','HSC Hannover','VfL Theesen','Union Bremen','JFV AOBHH','Heilbad Heiligenstadt'];
@@ -152,7 +176,7 @@ function row(i,t,g,a,b){
  const next=!isLive&&!s&&n===Array.from({length:25},(_,j)=>j+1).find(j=>!results[j]);
  const status=isLive?'Live':s?'Ende':next?'Danach':'';
  const side=(name,j)=>'<div class="side">'+name+(s?'<b>'+s[j]+'</b>':'')+'</div>';
- return '<article class="'+(isLive?'running':next?'upcoming':'')+'"><time>'+clock(t)+'<small>'+g+'</small></time><div>'+side(a,0)+side(b,1)+(nine[n]?'<small>9-Meter-Schießen · '+nine[n].join(' : ')+'</small>':'')+'</div><span>#'+n+'<small>'+(next&&!live?'Nächstes':status)+'</small></span></article>';
+ return '<article id="spiel-'+n+'" tabindex="-1" class="'+(isLive?'running':next?'upcoming':'')+'"><time>'+clock(t)+'<small>'+g+'</small></time><div>'+side(a,0)+side(b,1)+(nine[n]?'<small>9-Meter-Schießen · '+nine[n].join(' : ')+'</small>':'')+'</div><span>#'+n+'<small>'+(next&&!live?'Nächstes':status)+'</small></span></article>';
 }
 function label(n){
  const name=n===team?'<em>'+teams[n]+'</em>':teams[n];
@@ -225,10 +249,22 @@ function groups(){
  main.innerHTML=['A','B'].map(groupTable).join('')+'<p class="note">Tippe auf einen Verein, um seine Spiele zu sehen.</p><section><h2>Wertung der Vorrunde</h2><p>Jeder spielt einmal gegen jeden in seiner Gruppe. Ein Sieg bringt 3 Punkte, ein Remis 1 Punkt, eine Niederlage 0 Punkte.</p><p><strong>Bei Punktgleichheit entscheidet in dieser Reihenfolge</strong></p><ol><li>Direkter Vergleich</li><li>Tordifferenz der gesamten Vorrunde</li><li>Erzielte Tore der gesamten Vorrunde</li><li>9-Meter-Schießen</li></ol><p>Bei drei oder mehr punktgleichen Teams zählen im direkten Vergleich nur ihre Spiele untereinander. Diese separate Tabelle wird nach Punkten, Tordifferenz und erzielten Toren sortiert.</p><p class="note">Solange noch direkte Begegnungen fehlen, gilt vorläufig die Tordifferenz, danach die Zahl der erzielten Tore.</p></section><section><h2>Nach der Vorrunde</h2><p>Die Gruppensieger spielen im Finale. Die Zweiten spielen um Platz 3, die Dritten um Platz 5, die Vierten um Platz 7 und die Fünften um Platz 9.</p><p>Bei einem Remis folgt direkt ein 9-Meter-Schießen mit drei unterschiedlichen Schützen je Team. Bei Gleichstand schießt jedes Team abwechselnd weiter, bis nach gleich vielen Versuchen ein Sieger feststeht.</p></section>';
  main.querySelectorAll('button').forEach(b=>b.onclick=()=>choose(b.dataset.id));
 }
+function jumpTarget(){
+ return live||Array.from({length:25},(_,i)=>i+1).find(n=>!results[n])||25;
+}
+function jumpGame(){
+ const id='spiel-'+jumpTarget();
+ if(!document.getElementById(id)){team='';show(0)}
+ const game=document.getElementById(id);
+ if(!game)return;
+ game.focus({preventScroll:true});
+ game.scrollIntoView({block:'center',behavior:window.matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'});
+}
+main.onclick=e=>{if(e.target.closest('#jump'))jumpGame()};
 function show(k){active=k;
 tabs.forEach((b,i)=>b.setAttribute('aria-pressed',String(k===i)));
 if(k===0){
-main.innerHTML='<aside><select aria-label="Team wählen"><option value="">Alle Teams</option>'+teams.map((t,i)=>'<option value="'+i+'">'+t+'</option>').join('')+'</select><a href="#ende">Zur Endrunde ↓</a></aside><section><h2>Vorrunde · '+(team?'4 Spiele':'20 Spiele')+'</h2>'+games.map(([a,b],i)=> !team||[a,b].includes(team)?row(i,660+i*13,'Gr. '+(i%2?'B':'A'),label(a),label(b)):'').join('')+'</section><p>15:19–15:29 Uhr · Auswertung der Gruppenphase. Die Platzierung entscheidet über die nächste Anstoßzeit.</p>'+finals();
+main.innerHTML='<aside><select aria-label="Team wählen"><option value="">Alle Teams</option>'+teams.map((t,i)=>'<option value="'+i+'">'+t+'</option>').join('')+'</select><button id="jump" class="'+(live?'islive':'')+'">'+(live?'Zum aktuellen Spiel':results[jumpTarget()]?'Zum Finale':'Zum nächsten Spiel')+' ↓</button><a href="#ende">Zur Endrunde ↓</a></aside><section><h2>Vorrunde · '+(team?'4 Spiele':'20 Spiele')+'</h2>'+games.map(([a,b],i)=> !team||[a,b].includes(team)?row(i,660+i*13,'Gr. '+(i%2?'B':'A'),label(a),label(b)):'').join('')+'</section><p>15:19–15:29 Uhr · Auswertung der Gruppenphase. Die Platzierung entscheidet über die nächste Anstoßzeit.</p>'+finals();
 const s=main.querySelector('select');s.value=team;s.onchange=()=>choose(s.value)
 }
 if(k===1)groups();
